@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Doğum Günün Kutlu Olsun 🎂💐</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family:'Segoe UI',sans-serif;background:linear-gradient(135deg,#FFE8F0,#E0F7FA)}
+
+    /* --- Giriş ekranı --- */
+    #intro{
+      position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      background:linear-gradient(135deg,#ffc1cc,#fff1c1,#baf4ff);transition:opacity 1s ease;
+      z-index:9999;
+    }
+    #intro h1{font-size:52px;color:#4a4a4a;margin-bottom:24px;animation:fadeIn 2s ease-in-out;text-shadow:0 4px 12px rgba(0,0,0,0.2)}
+    #intro button{background:#ff7ab6;color:#fff;border:none;padding:16px 26px;border-radius:10px;font-size:20px;cursor:pointer;box-shadow:0 6px 18px rgba(255,122,182,0.24);animation:fadeIn 3s ease-in-out}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+    /* --- Ana sayfa --- */
+    #app{display:none;overflow-y:auto;max-height:100vh;}
+    body.loaded #app{display:block;}
+    body.loaded #intro{opacity:0;pointer-events:none;}
+
+    header{text-align:center;padding:40px 20px;color:#444}
+    header h2{font-size:40px;margin-bottom:10px;color:#ff3e88;text-shadow:0 2px 6px rgba(0,0,0,0.1)}
+    header p{font-size:18px;color:#555}
+
+    .content{max-width:800px;margin:0 auto;background:rgba(255,255,255,0.9);border-radius:20px;padding:30px;box-shadow:0 10px 30px rgba(17,24,39,0.1);}
+    section{margin-bottom:30px;}
+
+    h3{color:#ff7ab6;font-size:26px;margin-bottom:10px;text-align:center;}
+    p{font-size:18px;color:#444;line-height:1.6;text-align:center;margin-bottom:14px;}
+
+    .cake{font-size:80px;text-align:center;animation:float 3s ease-in-out infinite;margin:20px 0;}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+    .confetti{
+      position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:0;
+    }
+
+    .confetti span{
+      position:absolute;width:10px;height:10px;background:var(--c);animation:fall 4s linear infinite;
+    }
+    @keyframes fall{
+      0%{transform:translateY(-10px) rotate(0)}
+      100%{transform:translateY(110vh) rotate(720deg)}
+    }
+
+    footer{text-align:center;padding:20px;color:#666;font-size:14px;margin-top:30px;}
+
+    .btn{display:inline-block;margin-top:16px;background:#ff7ab6;border:none;padding:10px 18px;border-radius:10px;color:white;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(255,122,182,0.24)}
+
+  </style>
+</head>
+<body>
+  <div id="intro">
+    <h1>🎉 İyi ki Doğdunnnn! 🎉</h1>
+    <button id="enterBtn">Kutlamaya Başla 💖</button>
+  </div>
+
+  <div id="app">
+    <div class="confetti" id="confetti"></div>
+
+    <header>
+      <h2>Doğum Günün Kutlu Olsun!</h2>
+      <p>Bugün senin günün — gülümse, parılda ve her anın tadını çıkar 🎂💐</p>
+    </header>
+
+    <main class="content">
+      <section>
+        <div class="cake">🎂</div>
+        <p>Senle yeni tanıştık ama keşke daha önce tanışsaymışız öyle hissettim 💫<br>
+        Dilerim bu yeni yaşında kalbinin dilediği her şey gerçekleşir, her yeni gün sana mutluluk getirir. 🌸</p>
+      </section>
+
+      <section>
+        <h3>🎁 Küçük Bir Dilek 🎁</h3>
+        <p>Bugün sadece senin doğum günün değil, seni sevenlerin mutluluk günü. 💖<br>
+        Hayatında hep güzel anılar biriksin, her adımında şans seninle olsun.<br>
+        Kahkahaların hiç bitmesin, umutların hiç sönmesin!</p>
+      </section>
+
+      <section>
+        <h3>🌷 Güzel Sözler 🌷</h3>
+        <p>“Yeni yaşında da hayatın tüm güzellikleri seninle olsun.”</p>
+        <p>“Bir yıl daha geçti ama parlayan kalbin hiç değişmesin.”</p>
+        <p>“Mutluluk her daim kapını çalsın, sen sadece gülümse.”</p>
+        <p>“Doğum günün; umut, sağlık ve sevgi dolu bir yılın başlangıcı olsun.”</p>
+      </section>
+
+      <section>
+        <h3>💐 Pasta Zamanı 💐</h3>
+        <div style="text-align:center;font-size:60px;margin:20px 0;">🕯️🧁🎂🧁🕯️</div>
+        <p>Hadi dilek tutmayı unutma! 🎈<br>
+        Mumları üflemeden önce en içten dileğini kalbinden geçir, çünkü bu yıl senin yılın olacak. 🌟</p>
+      </section>
+
+      <section>
+        <h3>🎊 Kutlama Devam Ediyor 🎊</h3>
+        <p>Her doğum günü, yeni bir sayfa demek.<br>
+        Bu sayfa seni başarılarla, kahkahalarla ve güzel sürprizlerle dolu bir yıla götürsün! 💫</p>
+        <button class="btn" id="backBtn">Başa Dön 💖</button>
+      </section>
+    </main>
+
+    <footer>Hazırlayan: Küçük bir sürpriz sayfa 🎈</footer>
+  </div>
+
+  <script>
+    const enterBtn=document.getElementById('enterBtn');
+    const backBtn=document.getElementById('backBtn');
+    const confetti=document.getElementById('confetti');
+
+    enterBtn.addEventListener('click',()=>{
+      document.body.classList.add('loaded');
+      startConfetti();
+    });
+
+    backBtn.addEventListener('click',()=>{
+      document.body.classList.remove('loaded');
+      confetti.innerHTML='';
+    });
+
+    function startConfetti(){
+      for(let i=0;i<120;i++){
+        const span=document.createElement('span');
+        span.style.setProperty('--c',randomColor());
+        span.style.left=Math.random()*100+'%';
+        span.style.animationDelay=Math.random()*4+'s';
+        span.style.width=8+Math.random()*8+'px';
+        span.style.height=8+Math.random()*8+'px';
+        confetti.appendChild(span);
+      }
+    }
+
+    function randomColor(){
+      const colors=['#ff7ab6','#ffd36a','#a8e6cf','#9ad0f5','#f5a3b4'];
+      return colors[Math.floor(Math.random()*colors.length)];
+    }
+  </script>
+</body>
+</html>
